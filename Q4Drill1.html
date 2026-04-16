@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <title>Q4 Drill 1</title>
+  <style>
+    body {
+      font-family: 'Poppins', sans-serif;
+      background: linear-gradient(#005b96,	#011f4b);
+      height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0;
+    }
+    .container {
+      background-color: white;
+      border-radius: 15px;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+      padding: 40px;
+      max-width: 400px;
+      text-align: center;
+    }
+    h1 {
+      color: black
+      margin-bottom 20px;
+    }
+    input {
+      width: 80%;
+      padding: 10px;
+      margin: 10px 0;
+      border: 1px solid #ccc;
+      border-radius: 8px;
+      font-size: 16px;
+    }
+    button {
+      background-color: #011f4b;
+      color: white;
+      border: none;
+      padding: 12px 25px;
+      border-radius: 8px;
+      font-size: 16px;
+      cursor: pointer;
+      transition: background 0.3s ease;
+    }
+    button:hover {
+      background-color: #6497b1;
+    }
+    #result {
+      margin-top: 20px;
+      font-weight: bold;
+      font-size: 18px;
+      color: #333;
+    }
+    .footer {
+      margin-top: 30px;
+      font-size: 12px;
+      color: #777;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>BMI Classifier</h1>
+    <p>Body mass index (BMI) is a tool that healthcare providers use to estimate the amount of body fat by using your height and weight measurements. It can help assess risk factors for certain health conditions.</p>
+    <input type="text" class="form-control" id="BMI" placeholder="Input BMI">
+
+    <button class="btn-warning m-2" onclick="classifyBMI()">Classify</button>
+    <div id="result"></div>
+    <div class="footer">Made by Kabigting, Sophia - 9R</div>
+  </div>
+  
+  <script>
+        function classifyBMI(){
+        
+            var checker = document.getElementById("BMI").value;
+            var A = "Underweight"; //0-18.4
+            var B = "Healthy Weight"; //18.5-24.9
+            var C = "Overweight"; //25.0-29.9
+            var D = "Obese"; //30.0>
+
+            // Check for invalid input (negative or non-numeric)
+            if (isNaN(checker) || checker < 0) {
+                document.getElementById("message1").innerHTML = "Please input a valid number.";
+                
+            }
+        
+            else if (checker <= 18.4) {
+                alert(A + " : Indicates a person may not be eating enough or may have underlying health issues, placing them at risk for malnutrition, osteoporosis, and anemia.");
+                window.location.reload();
+            }
+            
+            else if (checker <= 24.9) {
+                alert(B + " : Indicates a moderate weight for height, associated with the lowest health risk.");
+                window.location.reload();
+            }
+        
+            else if (checker <= 29.9) {
+                alert(C + " : Indicates a person is 10-15% above a healthy weight, which can increase risks for high blood pressure and other conditions.");
+                window.location.reload();
+            }
+            
+            else if (checker >30.0) {
+                alert(D + " : Indicates a high amount of body fat and a greater risk for serious health conditions like heart disease, diabetes, and stroke.");
+                window.location.reload();
+            }
+        
+            else {
+                alert(E + " Double check/recaculate BMI ");
+                window.location.reload();
+            }
+        }
+    </script>
+    
+</body>
+</html>
